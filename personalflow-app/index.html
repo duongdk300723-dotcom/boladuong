@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>PersonalFlow — Quản lý năng suất cá nhân</title>
+    <meta name="description" content="Ứng dụng quản lý năng suất cá nhân ngoại tuyến bằng tiếng Việt với IndexedDB và PWA." />
+    <meta property="og:title" content="PersonalFlow — Quản lý năng suất cá nhân" />
+    <meta property="og:description" content="Ứng dụng quản lý năng suất cá nhân ngoại tuyến bằng tiếng Việt với IndexedDB và PWA." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#2563EB" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="PersonalFlow" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem('personalflow_theme_pref') || 'system';
+          var legacy = localStorage.getItem('personalflow_theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var useDark = false;
+          if (pref === 'dark') useDark = true;
+          else if (pref === 'light') useDark = false;
+          else if (pref === 'system') useDark = prefersDark;
+          else if (legacy === 'dark') useDark = true;
+          else useDark = prefersDark;
+
+          if (useDark) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "name": "PersonalFlow",
+  "description": "Ứng dụng quản lý năng suất cá nhân ngoại tuyến bằng tiếng Việt với IndexedDB.",
+  "requestFramePermissions": []
+}
